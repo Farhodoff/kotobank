@@ -36,131 +36,176 @@ def load_all_data():
 
 vocab_db, grammar_db = load_all_data()
 
-# 3. Dark Mode CSS
+# 3. Premium Glassmorphism Design
 def apply_custom_css(theme='light'):
+    # Fonts: Inter for English/general, Noto Sans JP for Japanese
+    font_import = """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+    
+    html, body, [class*="css"] {
+        font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    </style>
+    """
+    
     if theme == 'dark':
-        css = """
-        <style>
-        :root {
-            --bg-primary: #1a1a2e;
-            --bg-secondary: #16213e;
-            --text-primary: #eee;
-            --text-secondary: #aaa;
-            --accent-color: #0f3460;
-            --highlight-color: #e94560;
-            --card-bg: #0f3460;
+        # "Midnight Sakura" Theme
+        colors = {
+            "bg_gradient": "linear-gradient(135deg, #0F0C29 0%, #302B63 50%, #24243E 100%)",
+            "glass_bg": "rgba(25, 25, 50, 0.45)",
+            "glass_border": "rgba(255, 255, 255, 0.1)",
+            "text_primary": "#FFFFFF",
+            "text_secondary": "#B8B8D0",
+            "accent": "#F72585", # Neon Pink
+            "secondary_accent": "#4CC9F0", # Neon Cyan
+            "success": "#00F5D4",
+            "highlight_bg": "rgba(247, 37, 133, 0.15)",
+            "card_shadow": "0 8px 32px 0 rgba(0, 0, 0, 0.37)"
         }
-        
-        .stApp {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    else:
+        # "Clean Zen" Theme
+        colors = {
+            "bg_gradient": "linear-gradient(135deg, #FDFBFB 0%, #EBEDEE 100%)",
+            "glass_bg": "rgba(255, 255, 255, 0.65)",
+            "glass_border": "rgba(255, 255, 255, 0.6)",
+            "text_primary": "#2D3436",
+            "text_secondary": "#636E72",
+            "accent": "#6C5CE7", # Soft Indigo
+            "secondary_accent": "#00CEC9", # Teal
+            "success": "#00B894",
+            "highlight_bg": "rgba(108, 92, 231, 0.1)",
+            "card_shadow": "0 8px 32px 0 rgba(31, 38, 135, 0.1)"
         }
-        
-        .main .block-container {
-            background-color: rgba(15, 52, 96, 0.3);
-            border-radius: 15px;
-            padding: 2rem;
-            backdrop-filter: blur(10px);
-        }
-        
-        h1, h2, h3 {
-            color: #e94560 !important;
-            text-shadow: 0 0 10px rgba(233, 69, 96, 0.3);
-        }
-        
-        .stTextArea textarea {
-            background-color: #16213e !important;
-            color: #eee !important;
-            border: 2px solid #0f3460 !important;
-            border-radius: 10px !important;
-        }
-        
-        .stButton button {
-            background: linear-gradient(135deg, #e94560 0%, #0f3460 100%) !important;
-            color: white !important;
-            border: none !important;
-            border-radius: 8px !important;
-            padding: 0.5rem 2rem !important;
-            font-weight: bold !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        .stButton button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4) !important;
-        }
-        
-        div[data-testid="stMetric"] {
-            background-color: rgba(15, 52, 96, 0.5);
-            padding: 1rem;
-            border-radius: 10px;
-            border: 1px solid #e94560;
-        }
-        </style>
-        """
-    else:  # light mode
-        css = """
-        <style>
-        :root {
-            --bg-primary: #f0f2f6;
-            --bg-secondary: #ffffff;
-            --text-primary: #262730;
-            --accent-color: #4a90e2;
-            --highlight-color: #ff6b6b;
-        }
-        
-        .stApp {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        
-        .main .block-container {
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        
-        h1, h2, h3 {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .stTextArea textarea {
-            border: 2px solid #667eea !important;
-            border-radius: 10px !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        .stTextArea textarea:focus {
-            border-color: #764ba2 !important;
-            box-shadow: 0 0 0 2px rgba(118, 75, 162, 0.2) !important;
-        }
-        
-        .stButton button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-            color: white !important;
-            border: none !important;
-            border-radius: 25px !important;
-            padding: 0.5rem 2rem !important;
-            font-weight: bold !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        .stButton button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4) !important;
-        }
-        
-        div[data-testid="stMetric"] {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-            padding: 1rem;
-            border-radius: 10px;
-            border: 2px solid #667eea;
-        }
-        </style>
-        """
-    st.markdown(css, unsafe_allow_html=True)
+
+    css = f"""
+    <style>
+    /* Global Reset & Background */
+    .stApp {{
+        background: {colors['bg_gradient']};
+        background-attachment: fixed;
+    }}
+    
+    /* Headings */
+    h1, h2, h3 {{
+        font-weight: 800 !important;
+        background: linear-gradient(90deg, {colors['accent']}, {colors['secondary_accent']});
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.5px;
+    }}
+    
+    /* Text Area (Input) */
+    .stTextArea {{
+        background: transparent !important;
+    }}
+    
+    .stTextArea textarea {{
+        background: {colors['glass_bg']} !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid {colors['glass_border']} !important;
+        border-radius: 16px !important;
+        color: {colors['text_primary']} !important;
+        font-size: 1.1rem !important;
+        transition: all 0.3s ease;
+        box-shadow: {colors['card_shadow']};
+    }}
+    
+    .stTextArea textarea:focus {{
+        border-color: {colors['accent']} !important;
+        box-shadow: 0 0 20px {colors['highlight_bg']};
+        transform: scale(1.01);
+    }}
+    
+    /* Buttons */
+    .stButton button {{
+        background: linear-gradient(45deg, {colors['accent']}, {colors['secondary_accent']}) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 0.6rem 2.5rem !important;
+        font-weight: 600 !important;
+        font-size: 1rem !important;
+        letter-spacing: 0.5px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+    }}
+    
+    .stButton button:hover {{
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+    }}
+    
+    /* Metrics/Cards */
+    div[data-testid="stMetric"] {{
+        background: {colors['glass_bg']};
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 1.5rem;
+        border: 1px solid {colors['glass_border']};
+        box-shadow: {colors['card_shadow']};
+        transition: transform 0.3s;
+    }}
+    
+    div[data-testid="stMetric"]:hover {{
+        transform: translateY(-5px);
+    }}
+    
+    div[data-testid="stMetric"] label {{
+        color: {colors['text_secondary']} !important;
+        font-size: 0.9rem !important;
+    }}
+    
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {{
+        color: {colors['text_primary']} !important;
+        font-weight: 700 !important;
+    }}
+
+    /* Custom Result Container */
+    .result-container {{
+        background: {colors['glass_bg']};
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1px solid {colors['glass_border']};
+        box-shadow: {colors['card_shadow']};
+        line-height: 2.2;
+        font-size: 1.3rem;
+        color: {colors['text_primary']};
+        margin-top: 2rem;
+    }}
+    
+    /* Ruby Integration */
+    ruby {{
+        ruby-position: over;
+        margin: 0 2px;
+        padding: 0 4px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+    }}
+    
+    ruby:hover {{
+        background-color: {colors['highlight_bg']};
+    }}
+    
+    rt {{
+        color: {colors['secondary_accent']};
+        font-size: 0.65em;
+        font-weight: 600;
+        user-select: none;
+    }}
+    
+    /* Sidebar */
+    section[data-testid="stSidebar"] {{
+        background: {colors['glass_bg']};
+        backdrop-filter: blur(20px);
+        border-right: 1px solid {colors['glass_border']};
+    }}
+    </style>
+    """
+    st.markdown(font_import + css, unsafe_allow_html=True)
 
 # 4. Flashcard funksiyalari
 def generate_flashcards(detected_vocab):
@@ -227,7 +272,7 @@ def generate_pdf(user_input, detected_vocab, found_grammar, total_count, n2_coun
         
         # Sarlavha
         pdf.set_font('Arial', 'B', 16)
-        pdf.cell(0, 10, 'JLPT N2 Tahlil Natijalari', ln=True, align='C')
+        pdf.cell(0, 10, 'JishoUz Tahlil Natijalari', ln=True, align='C')
         pdf.ln(5)
         
         # Sana
@@ -318,7 +363,7 @@ def generate_pdf(user_input, detected_vocab, found_grammar, total_count, n2_coun
         return None
 
 # 6. Asosiy UI
-st.set_page_config(page_title="N2 AI Super Analyzer", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="JishoUz", layout="wide", initial_sidebar_state="expanded")
 
 # Theme initialization
 if 'theme' not in st.session_state:
@@ -327,7 +372,7 @@ if 'theme' not in st.session_state:
 # Apply CSS
 apply_custom_css(st.session_state.theme)
 
-st.title("🇯🇵 JLPT N2 Super Intellektual Tizimi")
+st.title("🇯🇵 JishoUz - Yapon Tili Platformasi")
 
 user_input = st.text_area("Yaponcha matnni kiriting:", height=200)
 
@@ -341,12 +386,13 @@ if st.button("Tahlilni boshlash"):
                     found_grammar.append(row)
 
         detected_vocab = []
-        html_res = '<div style="line-height: 3.5; font-size: 1.5rem; background-color: #ffffff; padding: 25px; border-radius: 15px; border: 1px solid #e1e4e8;">'
+        
+        # Start of the container
+        html_res = '<div class="result-container">'
         
         total_tokens = list(tagger(user_input))
         for word in total_tokens:
             surface = word.surface
-            # Bo'sh joylar va yangi qatorlarni tashlab o'tamiz (None chiqishini oldini oladi)
             if not surface.strip():
                 html_res += surface
                 continue
@@ -356,15 +402,19 @@ if st.button("Tahlilni boshlash"):
             if surface in vocab_db:
                 m = vocab_db[surface].get("meaning") or "Ma'no yo'q"
                 r = vocab_db[surface].get("reading") or ""
-                rt_tag = f'<rt style="font-size:0.6em; color:#e67e22;">{kana}</rt>' if kana else ""
-                html_res += f'<ruby style="background-color:#fff3cd; border-bottom:3px solid #ffa500; padding:2px; border-radius:4px;" title="{m}">{surface}{rt_tag}</ruby> '
+                
+                # Highlighted Ruby for Vocab
+                rt_tag = f'<rt>{kana}</rt>' if kana else ""
+                # Added title via span for tooltips if needed, but ruby helps. 
+                # Using inline style only for specific override if needed, but class handles most.
+                html_res += f'<ruby style="background-color: rgba(247, 37, 133, 0.2); border-bottom: 2px solid #F72585; padding: 2px 4px; border-radius: 4px; margin: 0 2px;" title="{m}">{surface}{rt_tag}</ruby> '
                 
                 if not any(d["So'z"] == surface for d in detected_vocab):
                     detected_vocab.append({"So'z": surface, "O'qilishi": r, "Ma'nosi": m})
             else:
-                # Iyeroglif bo'lsa yashil, bo'lmasa oddiy matn
+                # Kanji detection for generic words
                 if kana and any('\u4e00' <= c <= '\u9faf' for c in surface):
-                    html_res += f'<ruby style="color:#2ecc71;">{surface}<rt style="font-size:0.6em; color:#95a5a6;">{kana}</rt></ruby> '
+                    html_res += f'<ruby style="color: inherit;">{surface}<rt style="color: #999;">{kana}</rt></ruby> '
                 else:
                     html_res += surface
         
