@@ -1,0 +1,6 @@
+streamlit
+fugashi
+unidic-lite
+pandas
+fpdf2
+gtts
