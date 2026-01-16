@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id // Clerk ID
+  email     String   @unique
+  firstName String?
+  lastName  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  logs      AnalysisLog[]
+  saved     SavedWord[]
+  streak    Int      @default(0)
+  level     String   @default("N5")
+}
+
+model AnalysisLog {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  text      String
+  tokenCount Int
+  n2Count   Int
+  createdAt DateTime @default(now())
+}
+
+model SavedWord {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  kanji     String
+  reading   String
+  meaning   String
+  createdAt DateTime @default(now())
+  
+  @@unique([userId, kanji])
+}

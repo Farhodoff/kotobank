@@ -18,3 +18,4 @@ n2_flashcards_*.txt
 # IDE
 .vscode/
 .idea/
+node_modules
