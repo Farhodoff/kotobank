@@ -7,6 +7,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -36,12 +37,43 @@ model AnalysisLog {
 
 model SavedWord {
   id        Int      @id @default(autoincrement())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id])
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
   kanji     String
   reading   String
   meaning   String
   createdAt DateTime @default(now())
   
   @@unique([userId, kanji])
+}
+
+model Flashcard {
+  id          String   @id @default(cuid())
+  kanji       String
+  reading     String
+  meaning     String
+  source      String?  // Qaysi matndan topilgan
+  
+  // SRS fields
+  level       Int      @default(0)  // 0-5 (mastery level)
+  nextReview  DateTime?
+  reviewCount Int      @default(0)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([nextReview])
+}
+
+model DailyProgress {
+  id            String   @id @default(cuid())
+  date          DateTime @default(now())
+  cardsReviewed Int      @default(0)
+  cardsLearned  Int      @default(0)
+  quizScore     Float?
+  
+  // Optional: link to user if we add auth back
+  userId        String?
+  
+  @@unique([date])
 }

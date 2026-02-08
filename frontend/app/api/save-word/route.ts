@@ -1,15 +1,8 @@
-import { auth } from "@clerk/nextjs/server";
 import prisma from "@/lib/db";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
     try {
-        const { userId } = await auth();
-
-        if (!userId) {
-            return new NextResponse("Unauthorized", { status: 401 });
-        }
-
         const body = await req.json();
         const { kanji, reading, meaning } = body;
 
@@ -19,7 +12,6 @@ export async function POST(req: Request) {
 
         const savedWord = await prisma.savedWord.create({
             data: {
-                userId,
                 kanji,
                 reading,
                 meaning

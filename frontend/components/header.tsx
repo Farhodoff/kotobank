@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SettingsModal } from "@/components/settings-modal"
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export function Header() {
     return (
@@ -26,31 +26,12 @@ export function Header() {
                         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                         <input
                             type="search"
-                            placeholder="So\'zni qidiring..."
+                            placeholder="So'zni qidiring..."
                             className="h-9 w-64 rounded-full bg-secondary/50 pl-9 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-primary"
                         />
                     </div>
+                    <ThemeToggle />
                     <SettingsModal />
-
-                    <SignedIn>
-                        <Link href="/profile">
-                            <UserButton
-                                appearance={{
-                                    elements: {
-                                        avatarBox: "w-9 h-9 border-2 border-pink-500/50"
-                                    }
-                                }}
-                            />
-                        </Link>
-                    </SignedIn>
-
-                    <SignedOut>
-                        <SignInButton mode="modal">
-                            <Button variant="glow" size="sm" className="rounded-full px-6">
-                                Kirish
-                            </Button>
-                        </SignInButton>
-                    </SignedOut>
                 </div>
             </div>
         </header>

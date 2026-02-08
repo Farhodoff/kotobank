@@ -28,16 +28,16 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 220 20% 97%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 217 91% 60%;
+    --primary: 348 100% 59%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 210 40% 98%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
     --accent: 348 100% 59%;
@@ -46,7 +46,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 348 100% 59%;
     --radius: 0.75rem;
   }
 
@@ -74,15 +74,15 @@
 }
 
 @utility glass {
-  @apply bg-white/10 dark:bg-black/20 backdrop-blur-lg border border-white/20 dark:border-white/10 shadow-xl;
+  @apply bg-white/30 dark:bg-black/20 backdrop-blur-lg border border-gray-200 dark:border-white/10 shadow-xl;
 }
 
 @utility glass-card {
-  @apply bg-white/50 dark:bg-[#1a1625]/70 backdrop-blur-xl border border-white/30 dark:border-white/10 shadow-lg;
+  @apply bg-white/80 dark:bg-[#1a1625]/70 backdrop-blur-xl border border-gray-200 dark:border-white/10 shadow-lg;
 }
 
 @utility glass-modal {
-  @apply bg-white/80 dark:bg-[#0d0b14]/90 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-2xl;
+  @apply bg-white/95 dark:bg-[#0d0b14]/90 backdrop-blur-2xl border border-gray-200 dark:border-white/10 shadow-2xl;
 }
 
 @utility text-gradient-primary {
